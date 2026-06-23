@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DemandLead — Inteligência Comercial para SaaS B2B</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:#1A1A1A;}
+
+  /* TOKENS */
+  :root{
+    --yellow:#E8FF47;
+    --black:#1A1A1A;
+    --surface:#F5F5F0;
+    --white:#ffffff;
+    --muted:rgba(26,26,26,0.5);
+    --border:rgba(26,26,26,0.1);
+  }
+
+  /* NAV */
+  nav{
+    background:var(--yellow);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 48px;
+    border-bottom:1px solid rgba(26,26,26,0.12);
+    position:sticky;top:0;z-index:100;
+  }
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .logo span{font-size:18px;font-weight:700;color:var(--black);letter-spacing:-0.5px;}
+  .nav-links{display:flex;gap:32px;list-style:none;}
+  .nav-links a{font-size:13px;font-weight:500;color:var(--black);opacity:0.6;text-decoration:none;transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .btn-main{background:var(--black);color:var(--yellow);border:none;padding:11px 22px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:opacity .2s;}
+  .btn-main:hover{opacity:0.85;}
+  .btn-out{background:transparent;color:var(--black);border:1.5px solid var(--black);padding:11px 22px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s;}
+  .btn-out:hover{background:rgba(26,26,26,0.06);}
+  .btn-inv{background:var(--yellow);color:var(--black);border:1.5px solid var(--yellow);padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;width:100%;margin-top:24px;transition:opacity .2s;}
+  .btn-inv:hover{opacity:0.85;}
+
+  /* HERO */
+  .hero{background:var(--yellow);padding:88px 48px 72px;}
+  .hero-badge{display:inline-block;background:var(--black);color:var(--yellow);font-size:11px;font-weight:700;letter-spacing:2px;padding:6px 14px;margin-bottom:28px;}
+  .hero h1{font-size:58px;font-weight:700;line-height:1.04;letter-spacing:-2.5px;color:var(--black);max-width:640px;margin-bottom:24px;}
+  .hero p{font-size:17px;line-height:1.65;color:var(--black);opacity:0.6;max-width:480px;margin-bottom:40px;}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+
+  /* METRICS */
+  .metrics{background:var(--yellow);border-top:1px solid rgba(26,26,26,0.12);padding:0 48px 56px;}
+  .metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);}
+  .metric{padding:28px 0 0;}
+  .metric:not(:last-child){border-right:1px solid rgba(26,26,26,0.12);padding-right:40px;margin-right:0;}
+  .metric:not(:first-child){padding-left:40px;}
+  .metric-num{font-size:48px;font-weight:700;letter-spacing:-2.5px;color:var(--black);line-height:1;}
+  .metric-label{font-size:12px;color:var(--black);opacity:0.45;margin-top:6px;letter-spacing:0.3px;}
+
+  /* HOW IT WORKS */
+  .how{background:var(--black);padding:72px 48px;}
+  .section-eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;opacity:0.35;margin-bottom:14px;text-transform:uppercase;}
+  .how h2{font-size:36px;font-weight:700;letter-spacing:-1px;color:var(--yellow);margin-bottom:44px;max-width:440px;line-height:1.15;}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+  .step{background:#222;padding:28px 24px;}
+  .step.accent{background:var(--yellow);}
+  .step-num{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--yellow);opacity:0.3;margin-bottom:14px;}
+  .step.accent .step-num{color:var(--black);}
+  .step-title{font-size:14px;font-weight:700;color:var(--yellow);margin-bottom:8px;}
+  .step.accent .step-title{color:var(--black);}
+  .step-body{font-size:12px;color:var(--yellow);opacity:0.5;line-height:1.65;}
+  .step.accent .step-body{color:var(--black);opacity:0.6;}
+
+  /* SIGNALS */
+  .signals{background:var(--surface);padding:72px 48px;}
+  .signals h2{font-size:36px;font-weight:700;letter-spacing:-1px;color:var(--black);margin-bottom:40px;line-height:1.15;}
+  .signals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--black);}
+  .signal{background:var(--surface);padding:28px 24px;}
+  .signal-bar{width:32px;height:3px;background:var(--yellow);margin-bottom:16px;}
+  .signal h3{font-size:13px;font-weight:700;color:var(--black);margin-bottom:6px;}
+  .signal p{font-size:12px;color:var(--black);opacity:0.5;line-height:1.65;}
+
+  /* PLANS */
+  .plans{background:var(--white);padding:72px 48px;}
+  .plans h2{font-size:36px;font-weight:700;letter-spacing:-1px;color:var(--black);margin-bottom:40px;}
+  .plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .plan{border:1px solid var(--border);padding:28px 24px;position:relative;}
+  .plan.featured{background:var(--black);border-color:var(--black);}
+  .plan-badge{position:absolute;top:-1px;right:20px;background:var(--yellow);color:var(--black);font-size:10px;font-weight:700;letter-spacing:1.5px;padding:5px 12px;}
+  .plan-tier{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--black);opacity:0.35;margin-bottom:14px;}
+  .plan.featured .plan-tier{color:var(--yellow);}
+  .plan-price{font-size:38px;font-weight:700;letter-spacing:-1.5px;color:var(--black);}
+  .plan.featured .plan-price{color:var(--yellow);}
+  .plan-period{font-size:13px;font-weight:400;opacity:0.4;}
+  .plan-divider{height:1px;background:var(--border);margin:20px 0;}
+  .plan.featured .plan-divider{background:rgba(232,255,71,0.12);}
+  .plan-features{font-size:13px;color:var(--black);opacity:0.6;line-height:2.1;}
+  .plan.featured .plan-features{color:var(--yellow);opacity:0.7;}
+  .btn-plan{background:transparent;color:var(--black);border:1.5px solid var(--border);padding:12px 22px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;width:100%;margin-top:24px;transition:background .2s;}
+  .btn-plan:hover{background:rgba(26,26,26,0.05);}
+
+  /* CTA */
+  .cta{background:var(--yellow);padding:72px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+  .cta h2{font-size:36px;font-weight:700;letter-spacing:-1px;color:var(--black);line-height:1.1;}
+  .cta-btns{display:flex;gap:12px;flex-wrap:wrap;}
+
+  /* FOOTER */
+  footer{background:var(--black);padding:28px 48px;display:flex;align-items:center;justify-content:space-between;}
+  .footer-logo{display:flex;align-items:center;gap:8px;}
+  .footer-logo span{font-size:14px;font-weight:700;color:var(--yellow);letter-spacing:-0.3px;}
+  .footer-copy{font-size:11px;color:var(--yellow);opacity:0.25;letter-spacing:0.5px;}
+
+  /* ICON SVG */
+  .icon-bars{display:inline-block;vertical-align:middle;}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    nav{padding:16px 24px;}
+    .nav-links{display:none;}
+    .hero{padding:56px 24px 48px;}
+    .hero h1{font-size:36px;letter-spacing:-1.5px;}
+    .metrics{padding:0 24px 40px;}
+    .metrics-grid{grid-template-columns:1fr;}
+    .metric{border-right:none!important;padding-left:0!important;border-bottom:1px solid rgba(26,26,26,0.12);padding-bottom:20px;}
+    .how{padding:48px 24px;}
+    .steps{grid-template-columns:1fr 1fr;}
+    .signals{padding:48px 24px;}
+    .signals-grid{grid-template-columns:1fr;}
+    .plans{padding:48px 24px;}
+    .plans-grid{grid-template-columns:1fr;}
+    .cta{padding:48px 24px;flex-direction:column;align-items:flex-start;}
+    footer{padding:24px;flex-direction:column;gap:12px;}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none!important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <svg class="icon-bars" width="26" height="26" viewBox="0 0 36 36" aria-hidden="true">
+      <rect x="5" y="20" width="6" height="11" rx="1.5" fill="#1A1A1A"/>
+      <rect x="15" y="13" width="6" height="18" rx="1.5" fill="#1A1A1A"/>
+      <rect x="25" y="6" width="6" height="25" rx="1.5" fill="#1A1A1A"/>
+      <path d="M8 18 L18 11 L28 4" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/>
+    </svg>
+    <span>DemandLead</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#como-funciona">Como funciona</a></li>
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#sinais">Diferenciais</a></li>
+  </ul>
+  <button class="btn-main" onclick="document.querySelector('.cta').scrollIntoView({behavior:'smooth'})">Falar com especialista</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">SAAS B2B · INTELIGÊNCIA COMERCIAL</div>
+  <h1>Seu SaaS merece um pipeline que não depende de indicação.</h1>
+  <p>LDR + SDR especializados em tech sales. Chegamos ao decisor antes da concorrência — usando sinais de compra reais.</p>
+  <div class="hero-btns">
+    <button class="btn-main" onclick="document.getElementById('como-funciona').scrollIntoView({behavior:'smooth'})">Ver como funciona →</button>
+    <button class="btn-out" onclick="document.getElementById('planos').scrollIntoView({behavior:'smooth'})">Ver planos</button>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="metrics">
+  <div class="metrics-grid">
+    <div class="metric">
+      <div class="metric-num">+200</div>
+      <div class="metric-label">demos geradas</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">28%</div>
+      <div class="metric-label">taxa de fechamento</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">15d</div>
+      <div class="metric-label">ciclo médio de vendas</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="como-funciona">
+  <div class="section-eyebrow" style="color:var(--yellow);">COMO FUNCIONA</div>
+  <h2>Do sinal de compra à demo agendada.</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Mapeamento</div>
+      <div class="step-body">LDR identifica empresas com sinal ativo de compra no seu ICP usando dados de crescimento, vagas e stack.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Decisor</div>
+      <div class="step-body">CEO, VP ou CTO com contato direto — nunca analista sem poder de compra. Sempre o decisor certo.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Cadência</div>
+      <div class="step-body">SDR entra em contato com abordagem personalizada no sinal certo. LinkedIn + e-mail + ligação em 12 dias.</div>
+    </div>
+    <div class="step accent">
+      <div class="step-num">04</div>
+      <div class="step-title">Demo agendada</div>
+      <div class="step-body">Reunião na agenda do seu time com briefing completo: dor mapeada, objeções, estágio do lead.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNALS -->
+<section class="signals" id="sinais">
+  <div class="section-eyebrow">DIFERENCIAL</div>
+  <h2>Não prospectamos às cegas.<br>Usamos sinais de compra.</h2>
+  <div class="signals-grid">
+    <div class="signal">
+      <div class="signal-bar"></div>
+      <h3>Vagas abertas de vendas</h3>
+      <p>Empresa crescendo time comercial = precisa de mais pipeline agora.</p>
+    </div>
+    <div class="signal">
+      <div class="signal-bar"></div>
+      <h3>Rodada de investimento</h3>
+      <p>Dinheiro novo = pressão para crescer MRR = precisa de pipeline rápido.</p>
+    </div>
+    <div class="signal">
+      <div class="signal-bar"></div>
+      <h3>Mudança de liderança</h3>
+      <p>Novo CEO ou VP sempre revisa stack e fornecedores. Janela aberta.</p>
+    </div>
+    <div class="signal">
+      <div class="signal-bar"></div>
+      <h3>Review negativo no G2</h3>
+      <p>Insatisfação com concorrente = janela aberta para migração.</p>
+    </div>
+    <div class="signal">
+      <div class="signal-bar"></div>
+      <h3>Crescimento de headcount</h3>
+      <p>+20% em 6 meses = empresa escalando = precisa de SaaS especializado.</p>
+    </div>
+    <div class="signal">
+      <div class="signal-bar"></div>
+      <h3>Adoção de nova tecnologia</h3>
+      <p>Mudança de stack = oportunidade de entrada com produto complementar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans" id="planos">
+  <div class="section-eyebrow">PLANOS</div>
+  <h2>Escolha o seu ritmo de crescimento.</h2>
+  <div class="plans-grid">
+    <div class="plan">
+      <div class="plan-tier">STARTER</div>
+      <div class="plan-price">R$ 6k<span class="plan-period">/mês</span></div>
+      <div class="plan-divider"></div>
+      <div class="plan-features">1 SDR dedicado<br>1 vertical<br>30 leads/mês<br>Report semanal</div>
+      <button class="btn-plan">Começar</button>
+    </div>
+    <div class="plan featured">
+      <div class="plan-badge">MAIS POPULAR</div>
+      <div class="plan-tier">GROWTH</div>
+      <div class="plan-price">R$ 10k<span class="plan-period">/mês</span></div>
+      <div class="plan-divider"></div>
+      <div class="plan-features">1 LDR + 1 SDR<br>Até 3 verticais<br>60 leads/mês<br>CRM integrado + QBR</div>
+      <button class="btn-inv">Escolher Growth</button>
+    </div>
+    <div class="plan">
+      <div class="plan-tier">SCALE</div>
+      <div class="plan-price">R$ 18k<span class="plan-period">/mês</span></div>
+      <div class="plan-divider"></div>
+      <div class="plan-features">2 LDRs + 2 SDRs<br>Verticais ilimitadas<br>150 leads/mês<br>Gestão de pipeline</div>
+      <button class="btn-plan">Começar</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Pronto para ter pipeline<br>toda semana?</h2>
+  <div class="cta-btns">
+    <button class="btn-main">Falar com especialista</button>
+    <button class="btn-out">Ver cases</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <svg width="18" height="18" viewBox="0 0 36 36" aria-hidden="true">
+      <rect x="5" y="20" width="6" height="11" rx="1.5" fill="#E8FF47"/>
+      <rect x="15" y="13" width="6" height="18" rx="1.5" fill="#E8FF47"/>
+      <rect x="25" y="6" width="6" height="25" rx="1.5" fill="#E8FF47"/>
+      <path d="M8 18 L18 11 L28 4" fill="none" stroke="#E8FF47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/>
+    </svg>
+    <span>DemandLead</span>
+  </div>
+  <span class="footer-copy">© 2026 · Inteligência comercial para SaaS B2B</span>
+</footer>
+
+</body>
+</html>
